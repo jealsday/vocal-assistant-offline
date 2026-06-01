@@ -1,0 +1,10 @@
+.assistant_vocal/
+.pytest_cache/
+__pycache__/
+*.pyc
+.vscode/
+*.egg-info/
+dist/
+build/
+model/
+*.log

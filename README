@@ -1,0 +1,14 @@
+# Vocal Assistant Offline
+
+Assistant vocal hors ligne utilisant Vosk pour la reconnaissance vocale.
+Fonctionne sous Windows, Linux, macOS.
+
+## Prérequis
+- Python 3.9+
+- Un microphone
+- Modèle Vosk 
+
+## Installation
+```bash
+pip freeze > requirements.txt
+pip install -r requirements.txt

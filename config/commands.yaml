@@ -1,0 +1,12 @@
+commands:
+  - pattern: "ouvre calculatrice"
+    action: shell
+    value: "calc"
+  - pattern: "ouvre navigateur"
+    action: shell
+    value: "start chrome"
+  - pattern: "quelle heure est-il"
+    action: tell_time
+  - pattern: "lance mon script"
+    action: shell
+    value: "python C:\\Users\\Tonio\\mon_script.py"   # adapte le chemin
