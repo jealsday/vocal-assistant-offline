@@ -1,14 +1,66 @@
+![CI](https://github.com/jealsday/vocal-assistant-offline/actions/workflows/ci.yml/badge.svg)
+
 # Vocal Assistant Offline
 
-Assistant vocal hors ligne utilisant Vosk pour la reconnaissance vocale.
-Fonctionne sous Windows, Linux, macOS.
+Assistant vocal 100% hors ligne pour PC, basé sur la reconnaissance vocale **Vosk** et un interpréteur de commandes simple.  
+Dites une phrase, l'assistant l'exécute localement – sans cloud, sans latence, sans connexion internet.
+
+## Fonctionnalités actuelles
+
+- Reconnaissance vocale offline (français, modèle Vosk léger ou complet)
+- Exécution de commandes shell (ouvrir des applications, lancer des scripts…)
+- Synthèse vocale optionnelle (pyttsx3, réponses parlées)
+- Configuration des commandes dans un fichier YAML simple
+- Architecture modulaire (reconnaissance, commandes, TTS séparés)
+- Tests unitaires, formatage automatique et CI intégrés
 
 ## Prérequis
-- Python 3.9+
-- Un microphone
-- Modèle Vosk 
+
+- **Python 3.9+**
+- Un microphone fonctionnel
+- Un modèle de langage Vosk (français recommandé)
 
 ## Installation
+
+1. **Cloner le dépôt**
+   ```bash
+   git clone https://github.com/jealsday/vocal-assistant-offline.git
+   cd vocal-assistant-offline
+   ```
+
+2. **Créer un environnement virtuel (recommandé)**
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate  # Linux/Mac
+   .venv\Scripts\activate     # Windows
+   ```
+
+3. **Installer les dépendances**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Télécharger un modèle Vosk**
+   - Allez sur [https://alphacephei.com/vosk/models](https://alphacephei.com/vosk/models)
+   - Téléchargez `vosk-model-small-fr-0.22` (léger, ~40 Mo) ou `vosk-model-fr-0.22` (plus précis, ~1,4 Go)
+   - Décompressez l'archive à la racine du projet, de sorte à obtenir un dossier `model/vosk-model-small-fr-0.22/` contenant les sous-dossiers `am`, `conf`, `graph`, `ivector`.
+
+   *Si vous utilisez un autre modèle, adaptez le chemin dans `src/vocal_assistant/__main__.py`.*
+
+## Utilisation
+
+Depuis la racine du projet, lancez :
+
 ```bash
-pip freeze > requirements.txt
-pip install -r requirements.txt
+python -m src.vocal_assistant
+```
+
+L'assistant démarre et dit « Assistant prêt ». Parlez distinctement après le bip (virtuel).  
+Commandes par défaut (modifiables dans `config/commands.yaml`) :
+
+- « ouvre calculatrice »
+- « ouvre navigateur » (lance Chrome)
+- « quelle heure est-il »
+- « lance mon script » (exemple, à personnaliser)
+
+Dites « stop » pour quitter.
